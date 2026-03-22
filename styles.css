@@ -1,0 +1,76 @@
+/* Main container for the whole page */
+.contact-list-container {
+  max-width: 1400px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Page title styling */
+.contact-list-container h2 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+/* Individual card for each book record */
+.contact-card {
+  background: #f9f9f9;
+  padding: 16px 15px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  transition: background 0.3s ease;
+}
+
+/* Background change when mouse moves over card */
+.contact-card:hover {
+  background: #f1f1f1;
+}
+
+/* Text styling for data fields */
+.contact-field {
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 5px;
+}
+
+/* Input box and textarea styling */
+input.contact-field, textarea.contact-field {
+  width: 100%;
+  border: 1px solid #ccc;
+  padding: 8px;
+  display: block;
+}
+
+/* Button size settings */
+.btn {
+  min-width: 100px;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  border: 1px solid #007bff;
+  background-color: #007bff;
+  color: white;
+}
+
+/* Button appearance when disabled */
+.btn:disabled {
+  background-color: #cccccc;
+  border-color: #cccccc;
+}
+
+/* Layout for the top navigation bar */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background-color: #f2f2f2;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
