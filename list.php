@@ -14,7 +14,6 @@ if ($result) {
     }
     echo json_encode($books);
 } else {
-    // If the table name is wrong, this will tell you
     echo json_encode(["error" => mysqli_error($con)]);
 }
 ?>

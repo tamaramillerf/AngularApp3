@@ -14,7 +14,23 @@ export class BookService {
     return this.http.get(`${this.url}/list.php?t=${new Date().getTime()}`);
   }
 
+  getBookById(id: number): Observable<any> {
+    return this.http.get(`${this.url}/get_book.php?id=${id}`);
+  }
+
   addBook(bookData: any): Observable<any> {
     return this.http.post(`${this.url}/add.php`, bookData);
+  }
+
+  updateBook(bookData: any): Observable<any> {
+    return this.http.post(`${this.url}/update.php`, bookData);
+  }
+
+  deleteBook(id: number): Observable<any> {
+    return this.http.get(`${this.url}/delete.php?id=${id}`);
+  }
+
+  uploadImage(formData: FormData): Observable<any> {
+    return this.http.post(`${this.url}/upload.php`, formData);
   }
 }

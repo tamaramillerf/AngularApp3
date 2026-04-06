@@ -15,10 +15,26 @@ export class BookListComponent implements OnInit {
   constructor(private service: BookService) {}
 
   ngOnInit() {
+    this.loadBooks();
+  }
+
+  loadBooks() {
     this.service.getBooks().subscribe({
-      next: (data: any) => {
+      next: (data) => {
         this.books = data;
-      }
+      },
+      error: (err) => console.error(err)
     });
+  }
+
+  onDelete(id: number) {
+    if (confirm('Are you sure you want to delete this book?')) {
+      this.service.deleteBook(id).subscribe({
+        next: () => {
+          this.loadBooks();
+        },
+        error: (err) => console.error(err)
+      });
+    }
   }
 }

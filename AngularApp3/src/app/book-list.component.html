@@ -16,5 +16,10 @@
       <strong>Description:</strong>
       <p>{{ b.description }}</p>
     </div>
+
+    <div class="toolbar">
+      <button class="btn" [routerLink]="['/update', b.id]">Edit</button>
+      <button class="btn delete-btn" (click)="onDelete(b.id)">Delete</button>
+    </div>
   </div>
 </div>
