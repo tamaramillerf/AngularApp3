@@ -1,6 +1,12 @@
 <?php
 header("Access-Control-Allow-Origin: *");
-header("Content-Type: application/json; charset=UTF-8");
+header("Access-Control-Allow-Methods: POST, GET, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization");
+
+if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
+    http_response_code(200);
+    exit;
+}
 
 include_once 'connect.php';
 
@@ -8,12 +14,13 @@ $sql = "SELECT * FROM books";
 $result = mysqli_query($con, $sql);
 $books = [];
 
-if ($result) {
-    while ($row = mysqli_fetch_assoc($result)) {
+if($result) {
+    while($row = mysqli_fetch_assoc($result)) {
         $books[] = $row;
     }
     echo json_encode($books);
 } else {
-    echo json_encode(["error" => mysqli_error($con)]);
+    http_response_code(500);
+    echo json_encode(["error" => "Database error"]);
 }
 ?>

@@ -19,22 +19,21 @@ export class BookListComponent implements OnInit {
   }
 
   loadBooks() {
+    console.log('Attempting to fetch books...');
     this.service.getBooks().subscribe({
       next: (data) => {
+        console.log('SUCCESS: Received 12 books from PHP:', data);
         this.books = data;
       },
-      error: (err) => console.error(err)
+      error: (err) => {
+        console.error('SERVER ERROR: Could not talk to PHP:', err);
+      }
     });
   }
 
-  onDelete(id: number) {
-    if (confirm('Are you sure you want to delete this book?')) {
-      this.service.deleteBook(id).subscribe({
-        next: () => {
-          this.loadBooks();
-        },
-        error: (err) => console.error(err)
-      });
+  onDelete(id: any) {
+    if(confirm('Delete this book?')) {
+      this.service.deleteBook(id).subscribe(() => this.loadBooks());
     }
   }
 }

@@ -1,25 +1,24 @@
-<div class="contact-list-container">
-  <h2>Update Book Details</h2>
-
+<div class="card">
+  <h2>Update Book</h2>
   <form (ngSubmit)="onSubmit()" #updateForm="ngForm">
-    <div class="contact-card">
-      <label>Book Title</label>
-      <input type="text" name="title" [(ngModel)]="book.title" required class="contact-field">
+    <div class="form-group">
+      <label>Title:</label>
+      <input type="text" name="title" [(ngModel)]="book.title" required class="form-control">
     </div>
 
-    <div class="contact-card">
-      <label>Author</label>
-      <input type="text" name="author" [(ngModel)]="book.author" required class="contact-field">
+    <div class="form-group">
+      <label>Author:</label>
+      <input type="text" name="author" [(ngModel)]="book.author" required class="form-control">
     </div>
 
-    <div class="contact-card">
-      <label>Description</label>
-      <textarea name="description" [(ngModel)]="book.description" class="contact-field"></textarea>
+    <div class="form-group">
+      <label>Description:</label>
+      <textarea name="description" [(ngModel)]="book.description" class="form-control"></textarea>
     </div>
 
-    <div class="toolbar">
-      <button type="submit" class="btn" [disabled]="updateForm.invalid">Update Book</button>
-      <button type="button" class="btn" routerLink="/list">Cancel</button>
+    <div class="button-group">
+      <button type="submit" class="btn" [disabled]="!updateForm.valid">Update Book</button>
+      <button type="button" class="btn btn-secondary" routerLink="/list">Cancel</button>
     </div>
   </form>
 </div>

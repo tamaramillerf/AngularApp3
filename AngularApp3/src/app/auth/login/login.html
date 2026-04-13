@@ -1,0 +1,16 @@
+<div class="contact-list-container">
+  <form #loginForm="ngForm" (ngSubmit)="onLogin()">
+    <h2>Login</h2>
+    
+    <label>Username:</label>
+    <input type="text" name="username" [(ngModel)]="credentials.username" required class="contact-field">
+
+    <label>Password:</label>
+    <input type="password" name="password" [(ngModel)]="credentials.password" required class="contact-field">
+
+    <div class="toolbar">
+      <button type="submit" class="btn" [disabled]="loginForm.invalid">Login</button>
+      <button type="button" class="btn" routerLink="/register">Register New Account</button>
+    </div>
+  </form>
+</div>

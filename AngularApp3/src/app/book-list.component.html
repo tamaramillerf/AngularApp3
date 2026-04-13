@@ -1,25 +1,32 @@
-<div class="contact-list-container">
-  <h2>Book Browser</h2>
-
-  <div class="toolbar">
-    <button class="btn" routerLink="/add">Add New Book</button>
+<div style="padding: 20px; background: white; border-radius: 8px; color: black;">
+  <h2 style="color: #333;">My Book Collection</h2>
+  
+  <div style="margin-bottom: 20px;">
+    <button routerLink="/add" style="padding: 10px; background: #007bff; color: white; border: none; cursor: pointer;">+ Add New Book</button>
+    <button (click)="loadBooks()" style="padding: 10px; margin-left: 10px;">🔄 Refresh List</button>
   </div>
 
-  <div *ngFor="let b of books" class="contact-card">
-    <div class="contact-field">
-      <strong>Title:</strong> {{ b.title }}
-    </div>
-    <div class="contact-field">
-      <strong>Author:</strong> {{ b.author }}
-    </div>
-    <div class="contact-field">
-      <strong>Description:</strong>
-      <p>{{ b.description }}</p>
-    </div>
+  <table style="width: 100%; border-collapse: collapse; color: black;">
+    <thead>
+      <tr style="background: #eee; text-align: left;">
+        <th style="padding: 10px; border: 1px solid #ccc;">Title</th>
+        <th style="padding: 10px; border: 1px solid #ccc;">Author</th>
+        <th style="padding: 10px; border: 1px solid #ccc;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let b of books">
+        <td style="padding: 10px; border: 1px solid #ccc;">{{ b.title }}</td>
+        <td style="padding: 10px; border: 1px solid #ccc;">{{ b.author }}</td>
+        <td style="padding: 10px; border: 1px solid #ccc;">
+          <button [routerLink]="['/update', b.id]" style="background: #28a745; color: white; border: none; padding: 5px 10px;">Update</button>
+          <button (click)="onDelete(b.id)" style="background: #dc3545; color: white; border: none; padding: 5px 10px; margin-left: 5px;">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
 
-    <div class="toolbar">
-      <button class="btn" [routerLink]="['/update', b.id]">Edit</button>
-      <button class="btn delete-btn" (click)="onDelete(b.id)">Delete</button>
-    </div>
+  <div *ngIf="books.length === 0" style="padding: 20px; text-align: center; color: #666;">
+    No books found. Try adding one!
   </div>
 </div>
